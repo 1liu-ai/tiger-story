@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐯 小老虎故事屋</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffecd2 50%, #fcb69f 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 背景装饰 */
+        .bg-decoration {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+            top: 0;
+            left: 0;
+        }
+
+        /* 老虎耳朵 */
+        .tiger-ear {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            border-radius: 50% 50% 0 0;
+            border: 3px solid #333;
+            opacity: 0.6;
+        }
+
+        .tiger-ear::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: #fff;
+            border-radius: 50%;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .tiger-ear.left-top {
+            top: 3%;
+            left: 5%;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .tiger-ear.right-top {
+            top: 5%;
+            right: 8%;
+            animation: float 5s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+
+        .tiger-ear.left-bottom {
+            bottom: 10%;
+            left: 10%;
+            animation: float 6s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+
+        .tiger-ear.right-bottom {
+            bottom: 5%;
+            right: 5%;
+            animation: float 4.5s ease-in-out infinite;
+            animation-delay: 0.5s;
+        }
+
+        /* 小老虎剪影 */
+        .tiger-silhouette {
+            position: absolute;
+            font-size: 32px;
+            opacity: 0.5;
+            animation: bounce-slow 3s ease-in-out infinite;
+        }
+
+        .tiger-silhouette.t1 { top: 15%; right: 15%; animation-delay: 0s; }
+        .tiger-silhouette.t2 { bottom: 20%; left: 15%; animation-delay: 0.7s; }
+        .tiger-silhouette.t3 { top: 60%; right: 5%; animation-delay: 1.5s; }
+        .tiger-silhouette.t4 { bottom: 35%; right: 25%; animation-delay: 2.2s; }
+
+        /* 老虎脚印 */
+        .tiger-paw {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.4;
+            animation: fade-in-out 4s ease-in-out infinite;
+        }
+
+        .tiger-paw.p1 { top: 25%; left: 20%; animation-delay: 0s; }
+        .tiger-paw.p2 { top: 40%; right: 18%; animation-delay: 0.8s; }
+        .tiger-paw.p3 { bottom: 30%; left: 25%; animation-delay: 1.6s; }
+        .tiger-paw.p4 { bottom: 50%; right: 30%; animation-delay: 2.4s; }
+
+        /* 星星装饰 */
+        .star {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.7;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        .star.s1 { top: 8%; left: 30%; animation-delay: 0s; }
+        .star.s2 { top: 30%; right: 35%; animation-delay: 0.3s; }
+        .star.s3 { bottom: 15%; left: 40%; animation-delay: 0.6s; }
+        .star.s4 { bottom: 45%; right: 15%; animation-delay: 0.9s; }
+
+        /* 爱心装饰 */
+        .heart {
+            position: absolute;
+            font-size: 18px;
+            opacity: 0.6;
+            animation: float 3.5s ease-in-out infinite;
+        }
+
+        .heart.h1 { top: 20%; left: 45%; animation-delay: 0s; }
+        .heart.h2 { bottom: 25%; right: 40%; animation-delay: 1s; }
+
+        /* 动画 */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        @keyframes fade-in-out {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.6; }
+        }
+
+        /* 可爱字体 */
+        .cute-font {
+            font-family: 'Ma Shan Zheng', 'ZCOOL KuaiLe', cursive;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 35px 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            box-shadow: 0 15px 50px rgba(255, 154, 108, 0.25);
+            border: 3px solid #ffd4a3;
+        }
+
+        /* 老虎头像 */
+        .tiger-face {
+            text-align: center;
+            font-size: 70px;
+            margin-bottom: 10px;
+            animation: bounce 1.5s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        h1 {
+            text-align: center;
+            font-family: 'Ma Shan Zheng', 'ZCOOL KuaiLe', cursive;
+            color: #d9534f;
+            font-size: 36px;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(255, 154, 108, 0.3);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #ff9a6c;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #d9534f;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #ffe0c0;
+            border-radius: 15px;
+            font-size: 15px;
+            outline: none;
+            background: #fff9f5;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            border-color: #ff9a6c;
+            box-shadow: 0 0 0 4px rgba(255, 154, 108, 0.12);
+        }
+
+        /* 带清空按钮的输入框 */
+        .input-with-clear {
+            position: relative;
+        }
+
+        .input-with-clear input {
+            width: 100%;
+            padding-right: 45px;
+        }
+
+        .clear-input-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #ffd4d4;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 18px;
+            color: #d9534f;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .clear-input-btn:hover {
+            background: #ffb3b3;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* 快捷选项 */
+        .quick-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .quick-option {
+            background: linear-gradient(135deg, #fff5e6, #ffe8cc);
+            border: 2px solid #ffd4a3;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #d9534f;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+
+        .quick-option:hover {
+            background: linear-gradient(135deg, #ffebcc, #ffd499);
+            transform: scale(1.05);
+        }
+
+        /* 主角输入 */
+        .characters-container {
+            margin-bottom: 12px;
+        }
+
+        .character-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .character-input input {
+            flex: 1;
+            padding: 14px 16px;
+            border: 2px solid #ffe0c0;
+            border-radius: 15px;
+            font-size: 15px;
+            outline: none;
+            background: #fff9f5;
+        }
+
+        .character-input button {
+            background: linear-gradient(135deg, #ff9a9e, #ffb6c1);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 15px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .character-input button:hover {
+            background: linear-gradient(135deg, #ff8080, #ff91a4);
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .action-btn {
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-family: 'Ma Shan Zheng', cursive;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-char-btn {
+            background: linear-gradient(135deg, #7bed9f, #2ed573);
+            color: white;
+            box-shadow: 0 4px 15px rgba(123, 237, 159, 0.4);
+        }
+
+        .add-char-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(123, 237, 159, 0.5);
+        }
+
+        .clear-char-btn {
+            background: linear-gradient(135deg, #ffd93d, #ff9500);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 217, 61, 0.4);
+        }
+
+        .clear-char-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 217, 61, 0.5);
+        }
+
+        /* 生成按钮 */
+        .btn-container {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .generate-btn {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            border: none;
+            padding: 16px 55px;
+            font-size: 22px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+            font-family: 'Ma Shan Zheng', 'ZCOOL KuaiLe', cursive;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(255, 107, 53, 0.5);
+        }
+
+        .generate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* 加载提示 */
+        .loading-tip {
+            text-align: center;
+            padding: 12px;
+            background: linear-gradient(135deg, #fff5e6, #ffe4cc);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .loading-tip span {
+            color: #d9534f;
+            font-size: 15px;
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+
+        .loading-tip.hidden {
+            display: none;
+        }
+
+        /* 故事预览 */
+        .story-preview {
+            background: #fffaf5;
+            border-radius: 15px;
+            padding: 18px;
+            border: 2px dashed #ffd4a3;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .story-preview:hover {
+            border-color: #ff9a6c;
+        }
+
+        .story-preview.has-content {
+            border-style: solid;
+            border-color: #ffd4a3;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .preview-title {
+            color: #d9534f;
+            font-weight: bold;
+            font-size: 15px;
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+
+        .preview-text {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .preview-empty {
+            color: #999;
+            text-align: center;
+        }
+
+        /* 底部 */
+        .footer {
+            text-align: center;
+            color: #ffb399;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        /* 故事弹窗 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .story-modal {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            max-width: 650px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            border: 3px solid #ffd4a3;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            color: #d9534f;
+            font-size: 26px;
+            font-family: 'Ma Shan Zheng', cursive;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-btn {
+            background: linear-gradient(135deg, #ff9a9e, #ffb6c1);
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-content {
+            background: #fffaf5;
+            border-radius: 15px;
+            padding: 22px;
+        }
+
+        .story-text {
+            font-size: 17px;
+            line-height: 2;
+            color: #555;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+        }
+
+        .modal-footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .reopen-btn {
+            background: linear-gradient(135deg, #7bed9f, #2ed573);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: 'Ma Shan Zheng', cursive;
+            transition: all 0.3s ease;
+        }
+
+        .reopen-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 20px;
+            }
+            
+            h1 {
+                font-size: 30px;
+            }
+            
+            .tiger-face {
+                font-size: 55px;
+            }
+            
+            .generate-btn {
+                padding: 14px 40px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景装饰 -->
+    <div class="bg-decoration">
+        <!-- 老虎耳朵 -->
+        <div class="tiger-ear left-top"></div>
+        <div class="tiger-ear right-top"></div>
+        <div class="tiger-ear left-bottom"></div>
+        <div class="tiger-ear right-bottom"></div>
+        
+        <!-- 小老虎剪影 -->
+        <div class="tiger-silhouette t1">🐯</div>
+        <div class="tiger-silhouette t2">🐅</div>
+        <div class="tiger-silhouette t3">🐯</div>
+        <div class="tiger-silhouette t4">🐅</div>
+        
+        <!-- 老虎脚印 -->
+        <div class="tiger-paw p1">🐾</div>
+        <div class="tiger-paw p2">🐾</div>
+        <div class="tiger-paw p3">🐾</div>
+        <div class="tiger-paw p4">🐾</div>
+        
+        <!-- 星星 -->
+        <div class="star s1">⭐</div>
+        <div class="star s2">🌟</div>
+        <div class="star s3">✨</div>
+        <div class="star s4">⭐</div>
+        
+        <!-- 爱心 -->
+        <div class="heart h1">💕</div>
+        <div class="heart h2">💖</div>
+    </div>
+
+    <div class="container">
+        <div class="tiger-face">🐯</div>
+        <h1>小老虎故事屋</h1>
+        <p class="subtitle">🎠 温暖的睡前故事 🎠</p>
+
+        <!-- 故事主角 -->
+        <div class="form-group">
+            <label>🐾 故事主角</label>
+            <div class="characters-container" id="charactersContainer">
+                <div class="character-input">
+                    <input type="text" placeholder="输入主角名字，如：小老虎豆豆">
+                    <button onclick="removeCharacter(this)">×</button>
+                </div>
+            </div>
+            <div class="btn-row">
+                <button class="action-btn add-char-btn" onclick="addCharacter()">+ 添加主角</button>
+                <button class="action-btn clear-char-btn" onclick="clearCharacters()">🗑️ 清空</button>
+            </div>
+        </div>
+
+        <!-- 故事环境 -->
+        <div class="form-group">
+            <label>🏠 故事环境</label>
+            <div class="input-with-clear">
+                <input type="text" id="settingInput" placeholder="输入环境，如：森林里">
+                <button class="clear-input-btn" onclick="clearSetting()">×</button>
+            </div>
+            <div class="quick-options" id="settingOptions">
+                <span class="quick-option">🌲 森林</span>
+                <span class="quick-option">⭐ 星空</span>
+                <span class="quick-option">🌸 花园</span>
+                <span class="quick-option">❄️ 雪地</span>
+                <span class="quick-option">🌈 彩虹</span>
+                <span class="quick-option">☁️ 云朵</span>
+            </div>
+        </div>
+
+        <!-- 故事主题 -->
+        <div class="form-group">
+            <label>💖 故事主题</label>
+            <div class="input-with-clear">
+                <input type="text" id="themeInput" placeholder="输入主题，如：友谊">
+                <button class="clear-input-btn" onclick="clearTheme()">×</button>
+            </div>
+            <div class="quick-options" id="themeOptions">
+                <span class="quick-option">🤝 友谊</span>
+                <span class="quick-option">💪 勇敢</span>
+                <span class="quick-option">❤️ 关爱</span>
+                <span class="quick-option">🌟 善良</span>
+                <span class="quick-option">🔍 探索</span>
+                <span class="quick-option">🌱 成长</span>
+            </div>
+        </div>
+
+        <!-- 生成按钮 -->
+        <div class="btn-container">
+            <button class="generate-btn" onclick="generateStory()">📖 生成故事</button>
+        </div>
+
+        <!-- 加载提示 -->
+        <div class="loading-tip hidden" id="loadingTip">
+            <span>🐯 小老虎正在努力搬运故事...</span>
+        </div>
+
+        <!-- 故事预览 -->
+        <div class="story-preview" id="storyPreview" onclick="openStoryModal()">
+            <div class="preview-header">
+                <span class="preview-title">📚 故事预览</span>
+            </div>
+            <div class="preview-text preview-empty" id="previewText">
+                点击生成故事
+            </div>
+        </div>
+
+        <div class="footer">
+            <span>🐯</span>
+            <span>用爱编织每个夜晚</span>
+            <span>🐯</span>
+        </div>
+    </div>
+
+    <!-- 故事弹窗 -->
+    <div class="modal-overlay" id="storyModal">
+        <div class="story-modal">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span>🐯</span>
+                    <span>小老虎故事屋</span>
+                </div>
+                <button class="close-btn" onclick="closeStoryModal()">×</button>
+            </div>
+            <div class="modal-content">
+                <div class="story-text" id="modalStoryText"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="reopen-btn" onclick="closeStoryModal()">关闭故事</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStory = '';
+
+        function addCharacter() {
+            const container = document.getElementById('charactersContainer');
+            const inputDiv = document.createElement('div');
+            inputDiv.className = 'character-input';
+            inputDiv.innerHTML = `
+                <input type="text" placeholder="输入主角名字">
+                <button onclick="removeCharacter(this)">×</button>
+            `;
+            container.appendChild(inputDiv);
+        }
+
+        function removeCharacter(btn) {
+            const container = document.getElementById('charactersContainer');
+            const inputs = container.querySelectorAll('.character-input');
+            const input = btn.parentElement.querySelector('input');
+            
+            if (inputs.length > 1) {
+                btn.parentElement.remove();
+            } else {
+                input.value = '';
+            }
+        }
+
+        function clearCharacters() {
+            const container = document.getElementById('charactersContainer');
+            container.innerHTML = `
+                <div class="character-input">
+                    <input type="text" placeholder="输入主角名字，如：小老虎豆豆">
+                    <button onclick="removeCharacter(this)">×</button>
+                </div>
+            `;
+        }
+
+        function clearSetting() {
+            document.getElementById('settingInput').value = '';
+        }
+
+        function clearTheme() {
+            document.getElementById('themeInput').value = '';
+        }
+
+        function getCharacters() {
+            const container = document.getElementById('charactersContainer');
+            const inputs = container.querySelectorAll('input');
+            return Array.from(inputs).map(i => i.value.trim()).filter(Boolean);
+        }
+
+        document.getElementById('settingOptions').addEventListener('click', e => {
+            if (e.target.classList.contains('quick-option')) {
+                const value = e.target.textContent.replace(/[^\u4e00-\u9fa5]/g, '');
+                document.getElementById('settingInput').value = value;
+            }
+        });
+
+        document.getElementById('themeOptions').addEventListener('click', e => {
+            if (e.target.classList.contains('quick-option')) {
+                const value = e.target.textContent.replace(/[^\u4e00-\u9fa5]/g, '');
+                document.getElementById('themeInput').value = value;
+            }
+        });
+
+        async function generateStory() {
+            const button = document.querySelector('.generate-btn');
+            const loadingTip = document.getElementById('loadingTip');
+            const preview = document.getElementById('storyPreview');
+            const previewText = document.getElementById('previewText');
+            
+            const characters = getCharacters();
+            const setting = document.getElementById('settingInput').value.trim();
+            const theme = document.getElementById('themeInput').value.trim();
+            
+            loadingTip.classList.remove('hidden');
+            button.disabled = true;
+
+            try {
+                const params = new URLSearchParams();
+                characters.forEach((char, i) => params.append(`characters[${i}]`, char));
+                if (setting) params.append('setting', setting);
+                if (theme) params.append('theme', theme);
+                
+                const response = await fetch(`/api/story?${params.toString()}`);
+                const result = await response.json();
+
+                if (result.story) {
+                    currentStory = result.story;
+                    preview.classList.add('has-content');
+                    previewText.classList.remove('preview-empty');
+                    previewText.textContent = currentStory;
+                    openStoryModal();
+                } else {
+                    previewText.classList.add('preview-empty');
+                    previewText.textContent = result.error || '生成失败';
+                }
+            } catch (error) {
+                previewText.classList.add('preview-empty');
+                previewText.textContent = '网络连接失败';
+            } finally {
+                loadingTip.classList.add('hidden');
+                button.disabled = false;
+            }
+        }
+
+        function openStoryModal() {
+            if (!currentStory) return;
+            document.getElementById('modalStoryText').textContent = currentStory;
+            document.getElementById('storyModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeStoryModal() {
+            document.getElementById('storyModal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('storyModal').addEventListener('click', e => {
+            if (e.target === document.getElementById('storyModal')) {
+                closeStoryModal();
+            }
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeStoryModal();
+        });
+    </script>
+</body>
+</html>
